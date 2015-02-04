@@ -1,4 +1,6 @@
-# Embedding service + Web + Ingestion API
+# Embedding service + Web
+> Back to [Home](Home)
+
 http://embed.europeana.eu/
 
 Provides public per-object embedding endpoints showing the image and basic metadata. These endpoints are going to be developed and prepared for integration with Europeana portal:
