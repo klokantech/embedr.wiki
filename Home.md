@@ -4,7 +4,7 @@ The main target of this project is to develop an open-source online image servic
 
 ## (A) Image services
 
-Details in [A.Image](A.Image)
+> Details in [A.Image](A.Image)
 
 There is a need for:
 - a zoomable viewer for high-resolution scans (i.e. maps, panoramas, large photos), it means tiling of the high-resolution scans
@@ -16,6 +16,8 @@ These are the image services, which needs to be implemented efficiently and with
 
 ## (B) Embedding services with metadata
 
+> Details in [B.Embed](B.Embed)
+
 On top of the image services, there is a request for basic metadata handling services for each image which are going to be displayed with the images. Basic metadata includes (title / caption, rights status, data provider, link to the data provider, etc).
 
 There is a need for these embedding services:
@@ -24,6 +26,8 @@ There is a need for these embedding services:
 - IIIF Metadata/Presentation API with link to the Image API and containing only the basic metadata (!).
 
 ## (C) Admininstration services + public web interface
+
+> Details in [C.Ingest](C.Ingest)
 
 For ingestion of individual media files with related metadata, for updating and removal of records, batch ingestion, user management (?), possibly access to statistics and usage reports
 - (optional) search system in a complete database of basic metadata and images
