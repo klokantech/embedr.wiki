@@ -2,6 +2,8 @@
 
 The main target of this project is to develop an open-source online image service, which enables unified access to all reusable images from the Europeana portal.
 
+> See [Diagram](Diagram)
+
 ## (A) Image services
 
 > Details in [A.Image](A.Image)
