@@ -1,4 +1,5 @@
 # Ingestion API for individual images or batches
+> Back to [Home](Home)
 
 There are two Ingestion API HTTP endpoints. They are used exclusively by a selected group of privileged users - i.e. the trusted administrators, not third parties nor general public.
 
