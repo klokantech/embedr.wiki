@@ -4,6 +4,8 @@ The main target of this project is to develop an open-source online image servic
 
 ## (A) Image services
 
+Details in [A.Image](A.Image)
+
 There is a need for:
 - a zoomable viewer for high-resolution scans (i.e. maps, panoramas, large photos), it means tiling of the high-resolution scans
 - dynamically requested size of images (esp. thumbnails) for use on mobile devices, in responsively designed applications, it means fast efficient resizing on demand and caching of resized images
