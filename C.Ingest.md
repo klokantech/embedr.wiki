@@ -3,7 +3,7 @@
 
 There are two Ingestion API HTTP endpoints. They are used exclusively by a selected group of privileged users - i.e. the trusted administrators, not third parties nor general public.
 
-To use this API, the client first does an authenticated HTTP POST request to the ingestion end point with a JSON document containing a list of records to be updated in the image embedding system. Every record must specify an "id" field that uniquely identifies it across different requests, and consequently serves as the IIIF Image service identifier. Using this identifier, the client can update a record that is already in the system, or even delete it. It is up to the client to map these identifiers to source images and their metadata. The identifier must be a string conforming to regular expression `[-_.:~a-zA-Z0-9]{1,32}`.
+To use this API, the client first does an authenticated HTTP POST request to the ingestion end point with a JSON document containing a list of records to be updated in the image embedding system. Every record must specify an "id" field that uniquely identifies it across different requests, and consequently serves as the IIIF Image service identifier. Using this identifier, the client can update a record that is already in the system, or even delete it. It is up to the client to map these identifiers to source images and their metadata. The identifier must be a string conforming to regular expression `[-_.:~a-zA-Z0-9]{1,256}`.
 
 Records to be added or updated must also specify source image URL in the "url" field, and may optionally specify additional metadata fields. Records to be deleted must be marked with an explicit "status" field set to "deleted" and must not specify any other fields.
 
