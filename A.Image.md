@@ -29,7 +29,7 @@ The IIIF endpoint is able to provide the image in any desired size (width / heig
 
 [http://iiif.io/#try-it](http://iiif.io/#try-it)
 
-The IIIF endpoint will use an UNIQUE-ID specified during ingestion and offer level2 of compliance for the protocol standard with parameters similar to:
+The IIIF endpoint will use an UNIQUE-ID specified during ingestion and offer level2 of compliance for the protocol standard with parameters similar to (for first image in sequence or if the item doesn't have sequence):
 
 ```
 http://iiif.europeana.eu/iiif/[UNIQUE-ID]/info.json
@@ -37,4 +37,11 @@ http://iiif.europeana.eu/iiif/UNIQUE-ID/0,1200,5213,2242/500,/0/native.jpg
 ... etc ...
 ```
 
+If the item has sequence, the IIIF endpoint can be used like (for second and another images in sequence):
+
+```
+http://iiif.europeana.eu/iiif/[UNIQUE-ID]/[SEQUENCE_ORDER]/info.json
+http://iiif.europeana.eu/iiif/UNIQUE-ID/[SEQUENCE_ORDER]/0,1200,5213,2242/500,/0/native.jpg
+... etc ...
+```
 Preview of such service is available live on the URL: http://klokantech.github.io/iiifviewer/ and http://iiif.klokantech.com/.
