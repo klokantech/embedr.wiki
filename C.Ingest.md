@@ -9,6 +9,35 @@ To use this API, the client first does an authenticated HTTP POST request to the
 
 Records to be added or updated must also specify source image URLs in the "url" array field, and may optionally specify additional metadata fields. Records to be deleted must be marked with an explicit "status" field set to "deleted" and must not specify any other fields.
 
+Complete description of allowed fields follows:
+
+
+|Label|Type|Additional info|Constraint|
+| ------------- | ------------- | ------------- | ------------- |
+|ID|String|Unique ID of institution||
+|Title|String|Title of the work||
+|Creator|String|Name of Creator||
+|Source|String|Link to the source page|Must be an URL|
+|Institution|String|Name of the institution||
+|Institution Link|String|Link to host institution|Must be an URL|
+|License|String|Link to the license|Must be an URL|
+|Description|String|Metadata|Can be HTML|
+|Image URL|Array|Source links of images to be ingested|Must be array of URLs|
+
+Another table presents the mapping between the above described data model and the different services of Hawk. Notably it expresses the viewer as the attribution field of the presentation API.
+
+|Label|Ingestion API|Viewer|oEmbed|Presentation API (IIIF)|
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+|ID|ID|||@id|
+|Title|Title|dc:title|title|Label|
+|Creator|Creator|dc:creator|author_name||
+|Source|Source|dc:source|author_url||
+|Institution|Institution|dc:publisher|provider_name||
+|Institution Link|InstitutionLink||provider_url||
+|License|License|dc:rights||license|
+|Description|Description|dc:description||description|
+|Image URL|ImageURL||||
+
 The following is an example of a JSON document that either creates or updates the ID-1 record, and deletes the ID-2 record.
 
 ```json
@@ -58,3 +87,5 @@ The "status" field has several possible values:
 - "deleted": The record has been deleted.
 
 Shared access to read-only disk storage with the cache of transcoded media files prepared for image server distribution (JP2 or pyramid TIFF) is implemented on Amazon via S3FS-FUSE. Most of the files in the cache are expected to have size of a few megabytes (thanks to JPEG2000 compression) so there should not be substantial delay caused by transfers between S3 and EC2. Storage holds all images in one flat directory structure, but it uses another directories in case if the item has image sequence. If so there is first image like [UNIQUE-ID].jp2 in the main directory and another images in sequence in [UNIQUE-ID] folder, so path to second and other images in sequence looks like [UNIQUE-ID]/[SEQUENCE_ORDER].jp2
+
+Flat folder isn't any problem on the S3 storage and the algorithm to clean local cache on IIIF server is used, so it will never reach local filesystem's limitations.
