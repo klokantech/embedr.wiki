@@ -1,13 +1,14 @@
 # Image service
 > Back to [Home](Home)
 
-http://iiif.europeana.eu/
+http://iiif.embedr.eu/
 
 The purpose of image service is to serve via IIIF protocol the high-resolution images available in the shared storage (S3). It will serve from an URL similar to:
 ```
-http://iiif.europeana.eu/iiif/[UNIQUE-ID]
+http://iiif.embedr.eu/[UNIQUE-ID]/[SEQUENCE_ORDER]
 ```
 The UNIQUE-ID (supplied during ingestion process) must exist at the time of the request to image service as a key in the shared storage (Amazon S3).
+The SEQUENCE_ORDER is optional parameter and it is used in case if one item has more than one image.
 
 The image service can be hidden behind the elastic load balancer (ELB), which can automatically split traffic to multiple virtual machines (EC2), if there is a high demand on the service. It is in detail described bellow.
 
