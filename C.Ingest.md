@@ -9,7 +9,7 @@ To use this API, the client first does an authenticated HTTP POST request to the
 
 Records to be added or updated must also specify source image URLs in the "url" array field, and may optionally specify additional metadata fields. Records to be deleted must be marked with an explicit "status" field set to "deleted" and must not specify any other fields.
 
-Complete description of allowed fields follows:
+Complete description of data model follows:
 
 
 |Label|Type|Additional info|Constraint|
